@@ -28,5 +28,5 @@ CONFIG = {
     "ollama_model": os.environ.get("OLLAMA_MODEL", "qwen3:1.7b"),
 
     # The embedding model. Downloaded from Hugging Face on first use, ~470MB.
-    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_model": os.environ.get("RAG_EMBEDDING_MODEL", "intfloat/multilingual-e5-small"),
 }

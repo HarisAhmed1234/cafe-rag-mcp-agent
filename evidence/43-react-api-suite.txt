@@ -1,0 +1,35 @@
+.......................................................F.                [100%]
+================================== FAILURES ===================================
+_____________ test_diagnostics_do_not_mark_empty_documents_ready ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000018D9D2A1640>
+
+    def test_diagnostics_do_not_mark_empty_documents_ready(monkeypatch):
+        import chromadb
+        import ollama
+        class Client:
+            def get_collection(self,name): return NS(count=lambda: 3)
+            def close(self): pass
+        class Session:
+            async def list_tools(self): return NS(tools=[NS(name='search',description='Search')])
+            async def call_tool(self,name,args): return NS(is_error=False,content=[NS(text='')])
+        @asynccontextmanager
+        async def session(): yield Session()
+        monkeypatch.setattr(ui_backend,'session_context',session)
+        monkeypatch.setattr(chromadb,'PersistentClient',lambda **kw:Client())
+        monkeypatch.setattr(ollama,'Client',lambda **kw:NS(list=lambda: []))
+        state=asyncio.run(ui_backend.inspect_backend())
+        assert state['ollama'] and state['mcp'] and not state['chroma']
+>       assert state['tools'][0]['name']=='search'
+               ^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests\test_ui_backend.py:110: IndexError
+============================== warnings summary ===============================
+tests/test_ui_backend.py::test_react_cli_entrypoint_remains_callable
+  <frozen runpy>:128: RuntimeWarning: 'client.react_agent' found in sys.modules after import of package 'client', but prior to execution of 'client.react_agent'; this may result in unpredictable behaviour
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_ui_backend.py::test_diagnostics_do_not_mark_empty_documents_ready
+1 failed, 56 passed, 1 warning in 133.26s (0:02:13)

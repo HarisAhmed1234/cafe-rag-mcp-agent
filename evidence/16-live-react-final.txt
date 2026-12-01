@@ -1,0 +1,166 @@
+[11/28/26 20:45:32] INFO     Loading SentenceTransformer model    model.py:1022
+                             from                                              
+                             C:\Users\haris\Downloads\AI-ENG-ASS3              
+                             \starter\model-cache.                             
+Question: I'm planning to visit the café with my cat. Can I sit outside, what food options are available, and are there any allergy considerations I should know about?
+Iteration 1: action search({"query": "can I bring a cat", "top_k": 5})
+embedding the query...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 18.41it/s]
+Observation: [1] source: faq.txt (distance: 0.20)
+CHILDREN
+
+Very welcome. We have two high chairs and a box of wooden blocks under the
+book shelf. We do not have a changing table.
+
+[2] source: faq.txt (distance: 0.20)
+TAKEAWAY
+
+Everything on the drink menu can go in a paper cup. Bring your own container
+and we take 50 cents off. We stopped offering plastic lids in 2023.
+
+[3] source: faq.txt (distance: 0.21)
+CAN I STAY AND WORK?
+
+Yes, on most days. We ask for one order every ninety minutes, and we ask you
+to move to a smaller table if the room fills up. On Friday and Saturday after
+six in the evening we put the laptops away and the room becomes a place for
+conversation instead.
+
+[4] source: faq.txt (distance: 0.22)
+DO YOU TAKE RESERVATIONS?
+
+Not for one or two people. For groups of five or more, send a message the day
+before and we will hold the long table by the window.
+
+[5] source: allergens.txt (distance: 0.22)
+PLEASE TELL US
+
+Tell the person at the register before you order. The kitchen is small and we
+would rather adjust a dish than apologise for one.
+
+Iteration 2: final answer deferred; no evidence yet from menu_food.txt, allergens.txt (specific allergy and cross-contact details)
+Iteration 3: action search({"query": "sit outside", "top_k": 5})
+embedding the query...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 37.01it/s]
+Observation: [1] source: faq.txt (distance: 0.18)
+DO YOU TAKE RESERVATIONS?
+
+Not for one or two people. For groups of five or more, send a message the day
+before and we will hold the long table by the window.
+
+[2] source: faq.txt (distance: 0.20)
+CAN I STAY AND WORK?
+
+Yes, on most days. We ask for one order every ninety minutes, and we ask you
+to move to a smaller table if the room fills up. On Friday and Saturday after
+six in the evening we put the laptops away and the room becomes a place for
+conversation instead.
+
+[3] source: staff_handbook.txt (distance: 0.20)
+WHAT TO WEAR
+
+Whatever you like, with an apron over it. Closed shoes, because we drop things.
+Long hair tied back when you are in the kitchen.
+
+[4] source: faq.txt (distance: 0.20)
+CHILDREN
+
+Very welcome. We have two high chairs and a box of wooden blocks under the
+book shelf. We do not have a changing table.
+
+[5] source: faq.txt (distance: 0.20)
+POWER OUTLETS
+
+There are six sockets along the window bench and two more beside the shelf of
+secondhand books. The four small tables in the middle of the room have none,
+which is deliberate.
+
+Iteration 4: action search({"query": "menu options", "top_k": 5})
+embedding the query...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 24.00it/s]
+Observation: [1] source: faq.txt (distance: 0.17)
+TAKEAWAY
+
+Everything on the drink menu can go in a paper cup. Bring your own container
+and we take 50 cents off. We stopped offering plastic lids in 2023.
+
+[2] source: menu_food.txt (distance: 0.17)
+The Wandering Kettle - Food Menu
+
+[3] source: staff_handbook.txt (distance: 0.17)
+WHAT TO WEAR
+
+Whatever you like, with an apron over it. Closed shoes, because we drop things.
+Long hair tied back when you are in the kitchen.
+
+[4] source: menu_drinks.txt (distance: 0.18)
+The Wandering Kettle - Drink Menu
+
+[5] source: allergens.txt (distance: 0.18)
+WITHOUT ANIMAL PRODUCTS
+
+Fully plant based at the moment: the roasted vegetable and hummus sandwich,
+the mushroom toast if we leave off the butter, the rice porridge, and the
+yuzu soda. Most days the soup is as well, but not always.
+
+Iteration 5: action search({"query": "allergy considerations", "top_k": 5})
+embedding the query...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 14.70it/s]
+Observation: [1] source: allergens.txt (distance: 0.17)
+NUTS
+
+Almond croissants are made with almond paste and are handled on the same
+surface as the other pastries. If a nut allergy is severe, we cannot promise
+that any item from the pastry case is free of traces.
+
+We do not use peanuts anywhere in the kitchen.
+
+[2] source: allergens.txt (distance: 0.19)
+PLEASE TELL US
+
+Tell the person at the register before you order. The kitchen is small and we
+would rather adjust a dish than apologise for one.
+
+[3] source: allergens.txt (distance: 0.19)
+The Wandering Kettle - Ingredients and Dietary Notes
+
+[4] source: allergens.txt (distance: 0.19)
+EGGS
+
+Egg salad and the scrambled eggs are the obvious ones. The croissant and the
+cinnamon roll are brushed with egg wash before baking.
+
+[5] source: allergens.txt (distance: 0.19)
+WITHOUT ANIMAL PRODUCTS
+
+Fully plant based at the moment: the roasted vegetable and hummus sandwich,
+the mushroom toast if we leave off the butter, the rice porridge, and the
+yuzu soda. Most days the soup is as well, but not always.
+
+Iteration 6: candidate rejected: The retrieved material does not establish the cat policy. Explicitly say it is unconfirmed and do not assert permission.
+Proposed answer: Based on the information retrieved:
+
+1. **Sitting Outside**: There is no specific information about sitting outside in the provided documents. However, the café has power outlets along the window bench, which may indicate that outdoor seating is available [faq.txt].
+
+2. **Food Options**: The café offers a variety of food options, including a plant-based menu with items like the roasted vegetable and hummus sandwich, mushroom toast (without butter), rice porridge, and yuzu soda [allergens.txt]. For more detailed information on the food menu, you may want to refer to the full menu document [menu_food.txt].
+
+3. **Allergy Considerations**: The café has specific allergy considerations. For example, almond croissants are made with almond paste and are handled on the same surface as other pastries, which may pose a risk for those with severe nut allergies. The café also avoids using peanuts in the kitchen. It is recommended to inform the staff at the register before ordering to ensure that your dietary needs are accommodated [allergens.txt].
+
+If you need more detailed information on the food menu or have specific dietary requirements, you may want to check the full menu document or consult with the staff directly.
+Iteration 7: candidate rejected: Cite the relevant retrieved sources for each requested topic using exact bracketed filenames: [allergens.txt], [faq.txt], [menu_food.txt]
+Proposed answer: The retrieved material does not establish a policy regarding bringing a cat to the café. It is unconfirmed whether cats are allowed. 
+
+Regarding the other aspects of your visit:
+- **Sitting Outside**: There is no specific information about outdoor seating in the provided documents [faq.txt].
+- **Food Options**: The café offers a variety of food options, including plant-based items like the roasted vegetable and hummus sandwich, mushroom toast (without butter), rice porridge, and yuzu soda [allergens.txt].
+- **Allergy Considerations**: The café has specific allergy considerations. For example, almond croissants are made with almond paste and are handled on the same surface as other pastries, which may pose a risk for those with severe nut allergies. The café also avoids using peanuts in the kitchen. It is recommended to inform the staff at the register before ordering to ensure that your dietary needs are accommodated [allergens.txt].
+
+If you need more detailed information on the food menu or have specific dietary requirements, you may want to check the full menu document or consult with the staff directly.

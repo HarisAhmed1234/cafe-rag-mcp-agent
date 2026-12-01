@@ -77,7 +77,9 @@ def search(query: str, top_k: int = 5) -> str:
     debug_log(f"search() called with query='{query}', top_k={top_k}")
 
     print("embedding the query...", file=sys.stderr)
-    collection = get_collection()
+    client = chromadb.PersistentClient(path=str(CONFIG["chroma_path"]))
+    collection = client.get_collection("sections", embedding_function=EMBEDDING_FUNCTION)
+    top_k = max(1, min(top_k, collection.count(), 10))
     results = collection.query(
         query_texts=[f"{E5_QUERY_PREFIX}{query}"],
         n_results=top_k,
@@ -104,9 +106,9 @@ def search(query: str, top_k: int = 5) -> str:
     output_lines = []
     for i, (doc, meta, dist) in enumerate(zip(documents, metadatas, distances)):
         source = meta.get("source", "unknown")
-        # Smaller distance means closer. ChromaDB defaults to cosine distance.
+        # Smaller distance means closer; inspect collection.configuration for its metric.
         output_lines.append(f"[{i+1}] source: {source} (distance: {dist:.2f})")
-        output_lines.append(doc)
+        output_lines.append(doc.removeprefix(E5_DOCUMENT_PREFIX))
         output_lines.append("")
 
     if not output_lines:

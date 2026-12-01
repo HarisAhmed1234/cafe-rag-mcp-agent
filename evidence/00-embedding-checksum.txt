@@ -1,0 +1,3 @@
+E5 model.safetensors SHA-256: 1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477
+Expected Hugging Face X-Linked-ETag: 1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477
+Length: 470641600 bytes

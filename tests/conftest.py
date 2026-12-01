@@ -15,33 +15,18 @@ from server.config import CONFIG
 
 
 @pytest.fixture(scope="session", autouse=True)
-def setup_test_database():
-    """Initialize the ChromaDB used by the tests"""
-    chroma_path = Path(CONFIG["chroma_path"])
-    documents_path = Path(CONFIG["documents_path"])
-
-    # ChromaDB for the tests (rebuilt from scratch on every test run)
-    #
-    # Delete the contents only, not the directory itself.
-    # Under Docker this directory is a volume mount point,
-    # so the directory itself cannot be removed.
-    if chroma_path.exists():
-        for child in chroma_path.iterdir():
-            if child.is_dir():
-                shutil.rmtree(child)
-            else:
-                child.unlink()
-    else:
-        chroma_path.mkdir(parents=True, exist_ok=True)
-
-    # Build the index
-    if documents_path.exists():
-        print(f"\nInitializing test DB: building the index from {documents_path}")
-        index_documents(
-            documents_path=documents_path,
-            chroma_path=chroma_path,
-        )
-
+def setup_test_database(tmp_path_factory):
+    """Isolate tests from any existing application database."""
+    import os
+    chroma_path = tmp_path_factory.mktemp("chroma")
+    previous_path = CONFIG["chroma_path"]
+    previous_env = os.environ.get("RAG_CHROMA_PATH")
+    CONFIG["chroma_path"] = chroma_path
+    os.environ["RAG_CHROMA_PATH"] = str(chroma_path)
+    index_documents(CONFIG["documents_path"], chroma_path)
     yield
-
-    # No cleanup needed after the tests (the next run resets everything)
+    CONFIG["chroma_path"] = previous_path
+    if previous_env is None:
+        os.environ.pop("RAG_CHROMA_PATH", None)
+    else:
+        os.environ["RAG_CHROMA_PATH"] = previous_env

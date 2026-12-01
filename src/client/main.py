@@ -10,6 +10,7 @@ Usage:
 
 import json
 import os
+import sys
 import asyncio
 import subprocess
 from mcp import ClientSession, StdioServerParameters
@@ -51,7 +52,7 @@ def call_llm(message: str, tools: list[dict]) -> dict:
     import ollama
     # Thinking is left on here. qwen3:1.7b picks the tool far more reliably
     # when it is allowed to reason first.
-    response = ollama.chat(
+    response = ollama.Client(timeout=300).chat(
         model=CONFIG["ollama_model"],
         messages=[{"role": "user", "content": message}],
         tools=tools,
@@ -65,7 +66,7 @@ def generate_answer(context: str, question: str) -> str:
     # The documents are English and so is this prompt, which is enough for the
     # answer to come back in English. Detecting a language and switching on it
     # would add a concern that has nothing to do with MCP or retrieval.
-    prompt = f"""Answer the question using only the reference material below.
+    prompt = f"""Answer the question using only the reference material below. If the material does not establish the answer, say it was not found in the retrieved material; never invent an answer.
 
 [Reference]
 {context}
@@ -77,7 +78,7 @@ def generate_answer(context: str, question: str) -> str:
 
     # Nothing to decide here, only prose to write, so thinking is turned off.
     # It costs about twenty seconds on this model.
-    response = ollama.chat(
+    response = ollama.Client(timeout=300).chat(
         model=CONFIG["ollama_model"],
         messages=[{"role": "user", "content": prompt}],
         think=False,
@@ -115,6 +116,31 @@ def mcp_tools_to_ollama_format(mcp_tools: list) -> list[dict]:
     return ollama_tools
 
 
+async def answer_with_retrieval(session, question, response, answer_fn=generate_answer, log=print):
+    """Require successful content retrieval even when the model skips tool use."""
+    calls = response.get("message", {}).get("tool_calls") or []
+    if calls:
+        name = calls[0]["function"]["name"]
+        args = calls[0]["function"]["arguments"]
+    else:
+        name, args = "search", {"query": question, "top_k": 5}
+        log("Model returned no tool call; application requests search before answering.")
+    if name not in ("search", "get_document"):
+        name, args = "search", {"query": question, "top_k": 5}
+        log("Selected tool does not retrieve document content; application requests search.")
+    log(f"MCP action: {name}({args})")
+    try:
+        result = await session.call_tool(name, args)
+        context = "\n".join(getattr(block, "text", "") for block in result.content)
+        log("MCP observation: " + context)
+        if result.is_error or not context.strip() or context.startswith(("There is no document named", "No matching passages")):
+            return "I could not retrieve supporting information, so I cannot establish an answer."
+        return await asyncio.to_thread(answer_fn, context, question)
+    except Exception as exc:
+        log(f"Retrieval or generation error: {type(exc).__name__}: {exc}")
+        return "I could not retrieve supporting information, so I cannot establish an answer."
+
+
 # =============================================================================
 # Main
 # =============================================================================
@@ -125,8 +151,8 @@ async def run_client():
     # How to start the server. uv sync installs this project as editable,
     # so PYTHONPATH is not needed.
     server_params = StdioServerParameters(
-        command="uv",
-        args=["run", "python", "-m", "server.main"],
+        command=sys.executable,
+        args=["-m", "server.main"],
         env=dict(os.environ),
     )
 
@@ -192,46 +218,10 @@ async def run_client():
                 print("  -> sending the question and the tools to the LLM...")
                 response = call_llm(user_input, tools=ollama_tools)
 
-                # The LLM decides: call a tool, or answer directly
-                tool_calls = response.get("message", {}).get("tool_calls", [])
-
-                if tool_calls:
-                    # It asked for the tool, so search through the server
-                    tool_call = tool_calls[0]
-                    func_name = tool_call["function"]["name"]
-                    func_args = tool_call["function"]["arguments"]
-
-                    print(f"  -> tool call: {func_name}({func_args})")
-
-                    # Call the tool on the MCP server
-                    debug_jsonrpc("-> sent", "tools/call", {
-                        "method": "tools/call",
-                        "params": {"name": func_name, "arguments": func_args},
-                    })
-                    result = await session.call_tool(func_name, func_args)
-
-                    # Take the search results
-                    search_result = result.content[0].text if result.content else ""
-                    debug_jsonrpc("<- received", "tools/call", {
-                        "content": [{"type": "text", "text": search_result}],
-                    })
-                    print("  -> got the search results")
-
-                    # Hand the results back to the LLM as context
-                    print("  -> asking the LLM to answer from them...")
-                    answer = generate_answer(context=search_result, question=user_input)
-
-                    # Show the answer
-                    print()
-                    print("[Answer]")
-                    print(answer)
-                else:
-                    # No tool call, so just show what it said
-                    content = response.get("message", {}).get("content", "")
-                    print()
-                    print("[Answer]")
-                    print(content)
-
+                # Never show a factual answer without document retrieval.
+                answer = await answer_with_retrieval(session, user_input, response)
+                print("\n[Answer]")
+                print(answer)
                 print()
 
 

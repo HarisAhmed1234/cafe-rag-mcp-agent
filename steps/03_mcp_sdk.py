@@ -14,6 +14,7 @@ What is left is three calls:
     session.call_tool(name, arguments)
 """
 
+import sys
 import asyncio
 import os
 import subprocess
@@ -24,8 +25,8 @@ from mcp.client.stdio import stdio_client
 
 # How to start the server. The SDK spawns it for us.
 SERVER = StdioServerParameters(
-    command="uv",
-    args=["run", "python", "-m", "server.main"],
+    command=sys.executable,
+    args=["-m", "server.main"],
     env=dict(os.environ),
 )
 

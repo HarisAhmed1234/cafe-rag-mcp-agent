@@ -1,0 +1,244 @@
+[11/28/26 21:29:19] INFO     Loading SentenceTransformer model    model.py:1022
+                             from                                              
+                             C:\Users\haris\Downloads\AI-ENG-ASS3              
+                             \starter\model-cache.                             
+Question: I'm planning to visit the café with my cat. Can I sit outside, what food options are available, and are there any allergy considerations I should know about?
+Iteration 1: action search({"query": "can I bring a cat", "top_k": 5})
+embedding the query...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 11.21it/s]
+Observation: [1] source: faq.txt (distance: 0.20)
+CHILDREN
+
+Very welcome. We have two high chairs and a box of wooden blocks under the
+book shelf. We do not have a changing table.
+
+[2] source: faq.txt (distance: 0.20)
+TAKEAWAY
+
+Everything on the drink menu can go in a paper cup. Bring your own container
+and we take 50 cents off. We stopped offering plastic lids in 2023.
+
+[3] source: faq.txt (distance: 0.21)
+CAN I STAY AND WORK?
+
+Yes, on most days. We ask for one order every ninety minutes, and we ask you
+to move to a smaller table if the room fills up. On Friday and Saturday after
+six in the evening we put the laptops away and the room becomes a place for
+conversation instead.
+
+[4] source: faq.txt (distance: 0.22)
+DO YOU TAKE RESERVATIONS?
+
+Not for one or two people. For groups of five or more, send a message the day
+before and we will hold the long table by the window.
+
+[5] source: allergens.txt (distance: 0.22)
+PLEASE TELL US
+
+Tell the person at the register before you order. The kitchen is small and we
+would rather adjust a dish than apologise for one.
+
+Iteration 2: final answer deferred; no evidence yet from menu_food.txt, allergens.txt (specific allergy and cross-contact details)
+Iteration 3: action search({"query": "outside seating", "top_k": 5})
+embedding the query...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 61.18it/s]
+Observation: [1] source: faq.txt (distance: 0.17)
+POWER OUTLETS
+
+There are six sockets along the window bench and two more beside the shelf of
+secondhand books. The four small tables in the middle of the room have none,
+which is deliberate.
+
+[2] source: faq.txt (distance: 0.19)
+DO YOU TAKE RESERVATIONS?
+
+Not for one or two people. For groups of five or more, send a message the day
+before and we will hold the long table by the window.
+
+[3] source: hours_access.txt (distance: 0.19)
+WHERE WE ARE
+
+3-14-2 Kitasawa, second floor, above the bicycle repair shop. There is no
+sign at street level, only a green door with a small kettle painted on it.
+Take the stairs on the left of the shop entrance.
+
+[4] source: faq.txt (distance: 0.19)
+CHILDREN
+
+Very welcome. We have two high chairs and a box of wooden blocks under the
+book shelf. We do not have a changing table.
+
+[5] source: faq.txt (distance: 0.19)
+LOST PROPERTY
+
+Anything left behind is kept in a crate behind the counter for one month.
+Umbrellas, mostly.
+
+Iteration 4: action search({"query": "food options", "top_k": 5})
+embedding the query...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 41.48it/s]
+Observation: [1] source: menu_food.txt (distance: 0.16)
+ALL DAY PLATES
+
+Soft scrambled eggs on sourdough - $6.20
+Mushroom toast with thyme - $6.60
+Soup of the day with bread - $5.40
+Rice porridge with pickled plum - $5.00
+
+The soup changes daily and is written on the small slate by the register. On
+Mondays it is almost always root vegetable. The kitchen stops taking plate
+orders thirty minutes before closing, so arrive earlier if you are hungry.
+
+[2] source: allergens.txt (distance: 0.16)
+WITHOUT ANIMAL PRODUCTS
+
+Fully plant based at the moment: the roasted vegetable and hummus sandwich,
+the mushroom toast if we leave off the butter, the rice porridge, and the
+yuzu soda. Most days the soup is as well, but not always.
+
+[3] source: allergens.txt (distance: 0.16)
+WITHOUT MILK
+
+Oat milk and soy milk are both available at no extra charge, and every
+espresso drink can be made with either. The thick drinking chocolate is made
+with dairy and cannot be changed, because the recipe depends on it.
+
+The banana bread and the lemon poppy seed cake both contain butter. The
+roasted vegetable sandwich and the rice porridge contain no dairy at all.
+
+[4] source: menu_food.txt (distance: 0.17)
+SANDWICHES
+
+Ham and comte on baguette - $5.80
+Roasted vegetable and hummus - $5.60
+Egg salad on milk bread - $4.90
+Tuna and cucumber - $5.40
+
+Sandwiches are made to order and take about eight minutes. If you are in a
+hurry, tell the person at the register and they will suggest something from
+the pastry case instead.
+
+[5] source: staff_handbook.txt (distance: 0.17)
+WHAT TO WEAR
+
+Whatever you like, with an apron over it. Closed shoes, because we drop things.
+Long hair tied back when you are in the kitchen.
+
+Iteration 5: action search({"query": "allergies", "top_k": 5})
+embedding the query...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 48.08it/s]
+Observation: [1] source: allergens.txt (distance: 0.17)
+NUTS
+
+Almond croissants are made with almond paste and are handled on the same
+surface as the other pastries. If a nut allergy is severe, we cannot promise
+that any item from the pastry case is free of traces.
+
+We do not use peanuts anywhere in the kitchen.
+
+[2] source: allergens.txt (distance: 0.17)
+The Wandering Kettle - Ingredients and Dietary Notes
+
+[3] source: staff_handbook.txt (distance: 0.18)
+WHAT TO WEAR
+
+Whatever you like, with an apron over it. Closed shoes, because we drop things.
+Long hair tied back when you are in the kitchen.
+
+[4] source: allergens.txt (distance: 0.18)
+WITHOUT ANIMAL PRODUCTS
+
+Fully plant based at the moment: the roasted vegetable and hummus sandwich,
+the mushroom toast if we leave off the butter, the rice porridge, and the
+yuzu soda. Most days the soup is as well, but not always.
+
+[5] source: allergens.txt (distance: 0.19)
+PLEASE TELL US
+
+Tell the person at the register before you order. The kitchen is small and we
+would rather adjust a dish than apologise for one.
+
+Iteration 6: final answer deferred; no animal-policy passage retrieved.
+Iteration 7: action list_documents({})
+Observation: allergens.txt
+faq.txt
+hours_access.txt
+menu_drinks.txt
+menu_food.txt
+staff_handbook.txt
+story.txt
+Iteration 8: action get_document({"name": "faq.txt"})
+Observation: source: faq.txt
+
+The Wandering Kettle - Questions We Get Asked
+
+CAN I STAY AND WORK?
+
+Yes, on most days. We ask for one order every ninety minutes, and we ask you
+to move to a smaller table if the room fills up. On Friday and Saturday after
+six in the evening we put the laptops away and the room becomes a place for
+conversation instead.
+
+IS THERE WIRELESS INTERNET?
+
+Yes. The network is called kettle-guest and the password is printed on the
+back of the paper coaster under your cup. It changes every month.
+
+POWER OUTLETS
+
+There are six sockets along the window bench and two more beside the shelf of
+secondhand books. The four small tables in the middle of the room have none,
+which is deliberate.
+
+DO YOU TAKE RESERVATIONS?
+
+Not for one or two people. For groups of five or more, send a message the day
+before and we will hold the long table by the window.
+
+PAYMENT
+
+Cash, all the usual contactless cards, and the two common QR payment apps.
+We do not accept cheques or foreign currency. There is no minimum spend for
+card payment and we do not add a service charge.
+
+ANIMALS
+
+Dogs are welcome on the small terrace at the top of the stairs, but not
+inside the room itself. There is a water bowl by the terrace door. Assistance
+animals are welcome anywhere.
+
+CHILDREN
+
+Very welcome. We have two high chairs and a box of wooden blocks under the
+book shelf. We do not have a changing table.
+
+TAKEAWAY
+
+Everything on the drink menu can go in a paper cup. Bring your own container
+and we take 50 cents off. We stopped offering plastic lids in 2023.
+
+LOST PROPERTY
+
+Anything left behind is kept in a crate behind the counter for one month.
+Umbrellas, mostly.
+
+Iteration 9: candidate rejected: The retrieved material does not establish the cat policy. Explicitly say it is unconfirmed and do not assert permission.
+Proposed answer: The café allows dogs on the small terrace at the top of the stairs, but not inside the room itself. There is a water bowl by the terrace door. Assistance animals are welcome anywhere [faq.txt]. 
+
+The food options available include all-day plates such as soft scrambled eggs on sourdough, mushroom toast with thyme, soup of the day with bread, and rice porridge with pickled plum [menu_food.txt]. Additionally, there are sandwiches like ham and comte on baguette, roasted vegetable and hummus, egg salad on milk bread, and tuna and cucumber [menu_food.txt].
+
+Regarding allergies, the café has specific considerations. For example, almond croissants are made with almond paste and are handled on the same surface as other pastries, which may pose a risk for severe nut allergies [allergens.txt]. The café does not use peanuts anywhere in the kitchen [allergens.txt]. It is recommended to inform the person at the register before ordering to ensure that the kitchen can adjust a dish if needed [allergens.txt].
+Iteration 10: candidate rejected: Do not infer permission for cat from a policy about another animal.
+Proposed answer: The policy regarding bringing a cat to the café is not explicitly mentioned in the retrieved documents. Therefore, it cannot be confirmed whether cats are allowed [faq.txt].
+
+For food options, the café offers all-day plates such as soft scrambled eggs on sourdough, mushroom toast with thyme, soup of the day with bread, and rice porridge with pickled plum [menu_food.txt]. Additionally, there are sandwiches like ham and comte on baguette, roasted vegetable and hummus, egg salad on milk bread, and tuna and cucumber [menu_food.txt].
+
+Regarding allergies, the café has specific considerations. For example, almond croissants are made with almond paste and are handled on the same surface as other pastries, which may pose a risk for severe nut allergies [allergens.txt]. The café does not use peanuts anywhere in the kitchen [allergens.txt]. It is recommended to inform the person at the register before ordering to ensure that the kitchen can adjust a dish if needed [allergens.txt].

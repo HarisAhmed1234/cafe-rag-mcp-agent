@@ -1,0 +1,43 @@
+[11/28/26 19:51:07] INFO     Loading SentenceTransformer model    model.py:1022
+                             from                                              
+                             C:\Users\haris\Downloads\AI-ENG-ASS3              
+                             \starter\model-cache.                             
+Question: I'm planning to visit the café with my cat. Can I sit outside, what food options are available, and are there any allergy considerations I should know about?
+Iteration 1: action search({"query": "outdoor seating pets allowed", "top_k": 5})
+embedding the query...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00,  3.62it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00,  3.62it/s]
+Observation: [1] source: faq.txt (distance: 0.17)
+ANIMALS
+
+Dogs are welcome on the small terrace at the top of the stairs, but not
+inside the room itself. There is a water bowl by the terrace door. Assistance
+animals are welcome anywhere.
+
+[2] source: faq.txt (distance: 0.20)
+CHILDREN
+
+Very welcome. We have two high chairs and a box of wooden blocks under the
+book shelf. We do not have a changing table.
+
+[3] source: faq.txt (distance: 0.21)
+DO YOU TAKE RESERVATIONS?
+
+Not for one or two people. For groups of five or more, send a message the day
+before and we will hold the long table by the window.
+
+[4] source: allergens.txt (distance: 0.21)
+WITHOUT ANIMAL PRODUCTS
+
+Fully plant based at the moment: the roasted vegetable and hummus sandwich,
+the mushroom toast if we leave off the butter, the rice porridge, and the
+yuzu soda. Most days the soup is as well, but not always.
+
+[5] source: faq.txt (distance: 0.21)
+TAKEAWAY
+
+Everything on the drink menu can go in a paper cup. Bring your own container
+and we take 50 cents off. We stopped offering plastic lids in 2023.
+

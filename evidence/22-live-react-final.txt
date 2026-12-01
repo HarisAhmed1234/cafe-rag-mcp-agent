@@ -1,0 +1,161 @@
+[11/28/26 21:02:04] INFO     Loading SentenceTransformer model    model.py:1022
+                             from                                              
+                             C:\Users\haris\Downloads\AI-ENG-ASS3              
+                             \starter\model-cache.                             
+Question: I'm planning to visit the café with my cat. Can I sit outside, what food options are available, and are there any allergy considerations I should know about?
+Iteration 1: action search({"query": "can I bring a cat", "top_k": 5})
+embedding the query...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00,  6.66it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00,  6.66it/s]
+Observation: [1] source: faq.txt (distance: 0.20)
+CHILDREN
+
+Very welcome. We have two high chairs and a box of wooden blocks under the
+book shelf. We do not have a changing table.
+
+[2] source: faq.txt (distance: 0.20)
+TAKEAWAY
+
+Everything on the drink menu can go in a paper cup. Bring your own container
+and we take 50 cents off. We stopped offering plastic lids in 2023.
+
+[3] source: faq.txt (distance: 0.21)
+CAN I STAY AND WORK?
+
+Yes, on most days. We ask for one order every ninety minutes, and we ask you
+to move to a smaller table if the room fills up. On Friday and Saturday after
+six in the evening we put the laptops away and the room becomes a place for
+conversation instead.
+
+[4] source: faq.txt (distance: 0.22)
+DO YOU TAKE RESERVATIONS?
+
+Not for one or two people. For groups of five or more, send a message the day
+before and we will hold the long table by the window.
+
+[5] source: allergens.txt (distance: 0.22)
+PLEASE TELL US
+
+Tell the person at the register before you order. The kitchen is small and we
+would rather adjust a dish than apologise for one.
+
+Iteration 2: final answer deferred; no evidence yet from menu_food.txt, allergens.txt (specific allergy and cross-contact details)
+Iteration 3: action search({"query": "outdoor seating", "top_k": 5})
+embedding the query...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00,  4.25it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00,  4.25it/s]
+Observation: [1] source: faq.txt (distance: 0.18)
+CHILDREN
+
+Very welcome. We have two high chairs and a box of wooden blocks under the
+book shelf. We do not have a changing table.
+
+[2] source: faq.txt (distance: 0.19)
+POWER OUTLETS
+
+There are six sockets along the window bench and two more beside the shelf of
+secondhand books. The four small tables in the middle of the room have none,
+which is deliberate.
+
+[3] source: faq.txt (distance: 0.19)
+DO YOU TAKE RESERVATIONS?
+
+Not for one or two people. For groups of five or more, send a message the day
+before and we will hold the long table by the window.
+
+[4] source: hours_access.txt (distance: 0.19)
+WHERE WE ARE
+
+3-14-2 Kitasawa, second floor, above the bicycle repair shop. There is no
+sign at street level, only a green door with a small kettle painted on it.
+Take the stairs on the left of the shop entrance.
+
+[5] source: faq.txt (distance: 0.20)
+LOST PROPERTY
+
+Anything left behind is kept in a crate behind the counter for one month.
+Umbrellas, mostly.
+
+Iteration 4: action search({"query": "menu options", "top_k": 5})
+embedding the query...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 15.45it/s]
+Observation: [1] source: faq.txt (distance: 0.17)
+TAKEAWAY
+
+Everything on the drink menu can go in a paper cup. Bring your own container
+and we take 50 cents off. We stopped offering plastic lids in 2023.
+
+[2] source: menu_food.txt (distance: 0.17)
+The Wandering Kettle - Food Menu
+
+[3] source: staff_handbook.txt (distance: 0.17)
+WHAT TO WEAR
+
+Whatever you like, with an apron over it. Closed shoes, because we drop things.
+Long hair tied back when you are in the kitchen.
+
+[4] source: menu_drinks.txt (distance: 0.18)
+The Wandering Kettle - Drink Menu
+
+[5] source: allergens.txt (distance: 0.18)
+WITHOUT ANIMAL PRODUCTS
+
+Fully plant based at the moment: the roasted vegetable and hummus sandwich,
+the mushroom toast if we leave off the butter, the rice porridge, and the
+yuzu soda. Most days the soup is as well, but not always.
+
+Iteration 5: action search({"query": "allergy considerations", "top_k": 5})
+embedding the query...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 11.20it/s]
+Observation: [1] source: allergens.txt (distance: 0.17)
+NUTS
+
+Almond croissants are made with almond paste and are handled on the same
+surface as the other pastries. If a nut allergy is severe, we cannot promise
+that any item from the pastry case is free of traces.
+
+We do not use peanuts anywhere in the kitchen.
+
+[2] source: allergens.txt (distance: 0.19)
+PLEASE TELL US
+
+Tell the person at the register before you order. The kitchen is small and we
+would rather adjust a dish than apologise for one.
+
+[3] source: allergens.txt (distance: 0.19)
+The Wandering Kettle - Ingredients and Dietary Notes
+
+[4] source: allergens.txt (distance: 0.19)
+EGGS
+
+Egg salad and the scrambled eggs are the obvious ones. The croissant and the
+cinnamon roll are brushed with egg wash before baking.
+
+[5] source: allergens.txt (distance: 0.19)
+WITHOUT ANIMAL PRODUCTS
+
+Fully plant based at the moment: the roasted vegetable and hummus sandwich,
+the mushroom toast if we leave off the butter, the rice porridge, and the
+yuzu soda. Most days the soup is as well, but not always.
+
+Iteration 6: candidate rejected: Cite only source filenames actually present in the retrieved evidence.
+Proposed answer: Based on the information retrieved:
+
+1. **Sitting Outside**: There is no specific mention of outdoor seating in the provided documents. You may need to contact the café directly for confirmation.
+
+2. **Food Options**: The café has a food menu, and some of the options include plant-based items like the roasted vegetable and hummus sandwich, mushroom toast (without butter), rice porridge, and yuzu soda. However, the full menu details are not provided in the search results.
+
+3. **Allergy Considerations**: The café has specific allergy considerations:
+   - **Nuts**: Almond croissants are made with almond paste and are handled on the same surface as other pastries. For severe nut allergies, the café cannot guarantee that any item from the pastry case is free of traces. Peanuts are not used in the kitchen.
+   - **Eggs**: Egg salad and scrambled eggs are obvious sources of eggs. The croissant and cinnamon roll are brushed with egg wash before baking.
+   - **Plant-Based Options**: There are some plant-based options available, including the roasted vegetable and hummus sandwich, mushroom toast (without butter), rice porridge, and yuzu soda. Most days, the soup is also plant-based, but this is not always the case.
+
+For more detailed information about the menu and allergy considerations, you may want to check the full menu and allergens documents or contact the café directly.

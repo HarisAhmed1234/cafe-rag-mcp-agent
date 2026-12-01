@@ -10,9 +10,10 @@ They test the whole flow:
 """
 
 import os
+import sys
 
 import pytest
-from mcp import ClientSession, StdioServerParameters
+from mcp import ClientSession, StdioServerParameters, MCPError
 from mcp.client.stdio import stdio_client
 
 from client.main import mcp_tools_to_ollama_format
@@ -25,8 +26,8 @@ class TestIntegration:
     def server_params(self):
         """Startup parameters for the MCP server"""
         return StdioServerParameters(
-            command="uv",
-            args=["run", "python", "-m", "server.main"],
+            command=sys.executable,
+            args=["-m", "server.main"],
             env=dict(os.environ),
         )
 
@@ -75,3 +76,16 @@ class TestIntegration:
                 text = result.content[0].text
                 # The allergens and dietary restrictions document should be found
                 assert "allergens.txt" in text
+
+    async def test_mcp_invalid_tool_and_bad_arguments(self, server_params):
+        """Exercise actual SDK transport and server validation, without an LLM."""
+        async with stdio_client(server_params) as (read, write):
+            async with ClientSession(read, write) as session:
+                await session.initialize()
+                for name, args in [('not_a_tool', {}), ('search', {'query': 42})]:
+                    try:
+                        result = await session.call_tool(name, args)
+                    except MCPError:
+                        continue  # SDK versions may raise a protocol error instead.
+                    assert result.is_error
+

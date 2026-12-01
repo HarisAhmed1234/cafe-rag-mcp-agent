@@ -28,7 +28,7 @@ from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunct
 
 DOCUMENTS_PATH = Path(__file__).parent.parent / "data" / "documents"
 
-EMBEDDING_MODEL = "intfloat/multilingual-e5-small"
+EMBEDDING_MODEL = os.environ.get("RAG_EMBEDDING_MODEL", "intfloat/multilingual-e5-small")
 
 # E5 models expect stored text and queries to carry different markers.
 DOCUMENT_PREFIX = "passage: "
@@ -102,8 +102,7 @@ def main() -> None:
         print(f'    "{word}" appears in that file: {word in text}')
 
     # =========================================================================
-    # [5] What the reported distance actually is: cosine distance, which is
-    #     1 minus how closely the two vectors point the same way.
+    # [5] Verify the collection metric used by the E5 embedding function.
     # =========================================================================
     print("\n[5] Work out the distance by hand")
     question = "Do you have oat milk?"
@@ -113,9 +112,14 @@ def main() -> None:
     hit_vector = np.array(
         collection.get(ids=[results["ids"][0][0]], include=["embeddings"])["embeddings"][0]
     )
-    manual = 1.0 - np.dot(query_vector, hit_vector) / (
-        np.linalg.norm(query_vector) * np.linalg.norm(hit_vector)
-    )
+    metric = collection.configuration["hnsw"]["space"]
+    if metric == "cosine":
+        manual = 1.0 - np.dot(query_vector, hit_vector) / (np.linalg.norm(query_vector) * np.linalg.norm(hit_vector))
+    elif metric == "l2":
+        manual = np.sum((query_vector - hit_vector) ** 2)
+    else:
+        raise ValueError(f"Unsupported metric: {metric}")
+    print(f"    configured metric: {metric}")
 
     print(f"    reported by ChromaDB: {results['distances'][0][0]:.6f}")
     print(f"    computed with numpy : {manual:.6f}")

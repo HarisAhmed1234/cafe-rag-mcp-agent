@@ -74,6 +74,7 @@ def test_index_documents():
         results = collection.query(query_texts=["coffee"], n_results=1)
         assert "espresso" in results["documents"][0][0]
         assert results["metadatas"][0][0]["source"] == "drinks.txt"
+        client.close()
 
 
 def test_the_id_is_the_file_name():
@@ -94,3 +95,4 @@ def test_the_id_is_the_file_name():
         collection = client.get_collection("test_ids")
 
         assert collection.get()["ids"] == ["menu.txt"]
+        client.close()

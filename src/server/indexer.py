@@ -100,7 +100,23 @@ def index_documents(
     for f in files:
         print(f"  {f['filename']}: {len(f['content'])} chars")
 
+    # A separate section-level index keeps the original full-document baseline.
+    import re
+    chunks = []
+    for f in files:
+        parts = re.split(r"\n\n(?=[A-Z][A-Z ?'/-]{3,}\n)", f["content"])
+        for number, part in enumerate(parts):
+            if part.strip():
+                chunks.append((f["filename"], number, part.strip()))
+    if "sections" in [c.name for c in client.list_collections()]:
+        client.delete_collection("sections")
+    sections = client.create_collection(name="sections", embedding_function=EMBEDDING_FUNCTION)
+    sections.add(ids=[f"{name}::{number}" for name, number, _ in chunks],
+                 documents=[E5_DOCUMENT_PREFIX + body for _, _, body in chunks],
+                 metadatas=[{"source": name, "section": number} for name, number, _ in chunks])
+    print(f"  created section index: {len(chunks)} sections")
     print(f"\n=== Done: {len(files)} documents indexed ===")
+    client.close()
     return len(files)
 
 

@@ -9,6 +9,7 @@ What these tests confirm:
 
 import chromadb
 from pathlib import Path
+from server.indexer import EMBEDDING_FUNCTION
 
 
 def test_basic_add_and_search():
@@ -19,7 +20,7 @@ def test_basic_add_and_search():
     client = chromadb.Client()
 
     # === 2. Create a collection (similar to a table) ===
-    collection = client.create_collection(name="test_cafe")
+    collection = client.create_collection(name="test_cafe", embedding_function=EMBEDDING_FUNCTION)
 
     # === 3. Add documents ===
     # ChromaDB turns the text into vectors for us
@@ -59,7 +60,7 @@ def test_get_filename_from_metadata():
     """Confirm that the file name (the source) can be read from a search result"""
 
     client = chromadb.Client()
-    collection = client.create_collection(name="test_metadata")
+    collection = client.create_collection(name="test_metadata", embedding_function=EMBEDDING_FUNCTION)
 
     # Metadata is stored together with the document when it is added
     collection.add(
@@ -100,7 +101,7 @@ def test_search_real_text_files():
 
     # Register them in ChromaDB
     client = chromadb.Client()
-    collection = client.create_collection(name="real_docs")
+    collection = client.create_collection(name="real_docs", embedding_function=EMBEDDING_FUNCTION)
 
     for i, txt_file in enumerate(txt_files):
         content = txt_file.read_text(encoding="utf-8")

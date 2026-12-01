@@ -1,0 +1,7 @@
+.........................................................                [100%]
+============================== warnings summary ===============================
+tests/test_ui_backend.py::test_react_cli_entrypoint_remains_callable
+  <frozen runpy>:128: RuntimeWarning: 'client.react_agent' found in sys.modules after import of package 'client', but prior to execution of 'client.react_agent'; this may result in unpredictable behaviour
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+57 passed, 1 warning in 122.98s (0:02:02)

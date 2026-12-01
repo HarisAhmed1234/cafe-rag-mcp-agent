@@ -15,6 +15,7 @@ The LLM never runs anything. It asks for a tool, and this script makes the
 call over MCP.
 """
 
+import sys
 import asyncio
 import os
 import subprocess
@@ -26,8 +27,8 @@ from mcp.client.stdio import stdio_client
 MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:1.7b")
 
 SERVER = StdioServerParameters(
-    command="uv",
-    args=["run", "python", "-m", "server.main"],
+    command=sys.executable,
+    args=["-m", "server.main"],
     env=dict(os.environ),
 )
 
@@ -83,21 +84,23 @@ async def main() -> None:
             # ollama returns objects, not dicts. message.tool_calls is None
             # when the model chose to answer instead of calling anything.
             calls = decision.message.tool_calls
-            if not calls:
-                print("    the LLM answered without the tool:")
-                print(f"    {decision.message.content}")
-                return
-
-            name = calls[0].function.name
-            arguments = calls[0].function.arguments
-            print(f"    it asked for: {name}({arguments})")
+            if calls and calls[0].function.name in ("search", "get_document"):
+                name = calls[0].function.name
+                arguments = calls[0].function.arguments
+                print(f"    it asked for: {name}({arguments})")
+            else:
+                name, arguments = "search", {"query": QUESTION, "top_k": 5}
+                print("    no document-retrieving tool was selected; the application requests search")
 
             # =================================================================
             # [3] Run the tool over MCP
             # =================================================================
             print("\n[3] calling the tool through the MCP server")
             result = await session.call_tool(name, arguments)
-            passages = result.content[0].text
+            passages = result.content[0].text if result.content else ""
+            if result.is_error or not passages.strip() or passages.startswith(("There is no document named", "No matching passages")):
+                print("    Retrieval failed; no factual answer will be generated.")
+                return
             print(f"    got {len(passages)} characters back")
 
             # =================================================================
@@ -105,7 +108,7 @@ async def main() -> None:
             # =================================================================
             print("\n[4] asking the LLM to answer from them")
             prompt = (
-                "Answer the question using only the reference material below.\n\n"
+                "Answer using only the reference material below. If it does not establish the answer, say so.\n\n"
                 f"[Reference]\n{passages}\n\n"
                 f"[Question]\n{QUESTION}\n\n"
                 "[Answer]"

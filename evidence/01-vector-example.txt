@@ -1,0 +1,25 @@
+[1] Read 7 files from C:\Users\haris\Downloads\AI-ENG-ASS3\starter\data\documents
+[2] Stored 7 documents as 384-dimensional vectors
+
+[3] Search
+
+  Question: What time do you close on Friday?
+    distance 0.204  hours_access.txt
+    distance 0.209  staff_handbook.txt
+    distance 0.214  menu_food.txt
+
+[4] The query words do not have to appear in the text
+
+  Question: I want something warm to drink because it is freezing outside
+    distance 0.164  menu_drinks.txt
+    "warm" appears in that file: False
+    "freezing" appears in that file: False
+    "outside" appears in that file: False
+
+[5] Work out the distance by hand
+
+  Question: Do you have oat milk?
+    distance 0.197  allergens.txt
+    configured metric: cosine
+    reported by ChromaDB: 0.197145
+    computed with numpy : 0.197145
