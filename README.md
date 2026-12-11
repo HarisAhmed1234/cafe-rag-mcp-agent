@@ -47,3 +47,8 @@ Model outputs can vary. Check answers against retrieved passages; top-K retrieva
 ## Attribution
 
 This project builds on [MCP RAG from scratch](https://github.com/t-ishii66/mcp-rag-from-scratch) by Tsuyoshi Ishii and contributors. The original examples and history are retained alongside the assignment extensions.
+
+## Demo video
+
+[Watch or download the assignment demo](assignment_demo.mp4).
+
